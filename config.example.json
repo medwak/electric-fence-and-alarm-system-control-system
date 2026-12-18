@@ -1,0 +1,44 @@
+{
+  "settings": {
+    "exit_delay_s": 30,
+    "entry_delay_s": 20,
+    "siren_max_s": 300,
+    "fence_24h": true,
+    "maintenance_max_min": 60,
+    "battery_low_v": 11.8,
+    "battery_ok_v": 12.4
+  },
+  "zones": [
+    {"id": "Z1", "name": "North fence", "nominal_v": 8000, "warn_v": 5000, "alarm_v": 2000,
+     "energizer_pin": 17, "pulse_pin": 27, "adc_channel": 0, "peak_reset_pin": 22},
+    {"id": "Z2", "name": "Main gate fence", "nominal_v": 8000, "warn_v": 5000, "alarm_v": 2000,
+     "interlock_sensor": "gate", "energizer_pin": 23, "pulse_pin": 24, "adc_channel": 1, "peak_reset_pin": 25}
+  ],
+  "sensors": [
+    {"id": "front_door", "type": "door", "name": "Front door", "pin": 4},
+    {"id": "gate", "type": "perimeter", "name": "Main gate contact", "pin": 12},
+    {"id": "window", "type": "perimeter", "name": "Lounge window", "pin": 16},
+    {"id": "pir_hall", "type": "interior", "name": "Hallway PIR", "pin": 20},
+    {"id": "energizer_box", "type": "tamper", "name": "Energizer box lid", "pin": 21},
+    {"id": "panic_btn", "type": "panic", "name": "Panic button", "pin": 26, "normally_closed": false}
+  ],
+  "hardware": {
+    "relay_active_low": true,
+    "siren_pin": 5,
+    "strobe_pin": 6,
+    "watchdog_pin": 13,
+    "mains_pin": 19,
+    "mains_ok_high": true,
+    "sensor_debounce_ms": 100,
+    "adc": {"bus": 1, "address": 72, "fence_scale": 3000.0, "battery_channel": 3, "battery_scale": 5.0}
+  },
+  "notify": {
+    "site_name": "HOME-FENCE",
+    "modem_port": "/dev/ttyUSB0",
+    "baud": 115200,
+    "sim_pin": "",
+    "sms_numbers": []
+  },
+  "api": {"enabled": false, "host": "127.0.0.1", "port": 8080, "token": ""},
+  "paths": {"users": "users.json", "db": "events.db"}
+}

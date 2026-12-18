@@ -1,0 +1,15 @@
+[Unit]
+Description=Electric fence and alarm controller
+After=network.target
+
+[Service]
+User=pi
+WorkingDirectory=/opt/fence-alarm
+ExecStart=/usr/bin/python3 -m fencectl -c /opt/fence-alarm/config.json run
+Restart=always
+RestartSec=3
+# config.json may hold the API token and users.json holds PIN hashes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
